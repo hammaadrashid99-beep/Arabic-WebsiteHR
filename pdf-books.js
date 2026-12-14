@@ -274,7 +274,7 @@
     let renderTask = null;
     let blobUrl = null;
     let currentPage = 1;
-    let zoom = 1.15;
+    let zoom = 1;
     let closed = false;
 
     const updateControls = () => {
@@ -312,7 +312,7 @@
         if (closed) return;
         const natural = page.getViewport({ scale: 1 });
         const availableWidth = Math.max(280, pageArea.clientWidth - 30);
-        const scale = Math.min(zoom, availableWidth / natural.width);
+        const scale = (availableWidth / natural.width) * zoom;
         const viewport = page.getViewport({ scale });
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         const canvas = document.createElement('canvas');
@@ -321,7 +321,7 @@
         canvas.height = Math.ceil(viewport.height * ratio);
         canvas.style.width = viewport.width + 'px';
         canvas.style.height = viewport.height + 'px';
-        canvas.style.maxWidth = '100%';
+        canvas.style.maxWidth = 'none';
         canvas.style.display = 'block';
         canvas.style.margin = '0 auto';
         pageArea.appendChild(canvas);
